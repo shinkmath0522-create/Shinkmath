@@ -1421,16 +1421,6 @@ body.is-locked { overflow: hidden; }
   filter: brightness(0) invert(1);
   pointer-events: none;
 }
-.slogan-kicker {
-  position: relative;
-  margin-top: 1.15rem;
-  font-family: var(--accent);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: rgba(216, 185, 120, 0.7);
-}
 .slogan-band .slogan {
   position: relative;
   font-family: var(--display);
