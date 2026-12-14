@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>font test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300..900&family=Gowun+Batang:wght@400;700&family=Song+Myung&family=Nanum+Myeongjo:wght@400;700;800&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&display=swap">
+<style>
+  body { margin:0; background:#86001e; color:#fbf7ee; font-family: system-ui, sans-serif; padding:24px 32px; }
+  .row { border-bottom:1px solid rgba(251,247,238,.18); padding:18px 0 22px; }
+  .label { font:600 12px/1.4 ui-monospace, monospace; letter-spacing:.18em; text-transform:uppercase; color:#d8b978; margin-bottom:10px; }
+  .hero { font-size:58px; line-height:1.18; font-weight:300; letter-spacing:-0.018em; }
+  .hero b { font-weight:800; color:#d8b978; font-size:1.06em; }
+  .h2 { font-size:44px; line-height:1.36; font-weight:600; letter-spacing:-0.024em; margin-top:6px; }
+  .small { font-size:15px; opacity:.75; margin-top:8px; letter-spacing:-0.01em; }
+  .lat { font-family:"Cormorant Garamond", serif; letter-spacing:.3em; text-transform:uppercase; font-size:15px; color:#d8b978; }
+</style>
+</head>
+<body>
+  <div class="row" style="font-family:Hahmlet">
+    <p class="label">Hahmlet (현재) · 300 / 800 · 600</p>
+    <div class="hero">단언컨대 수학은 <b>케이매쓰</b></div>
+    <div class="h2">2009년부터, 수학 한 과목만</div>
+    <p class="small">문제를 더 푸는 일보다, 무엇을 꺼낼지 아는 일 — 17년, 5~6개의 핵심 영역</p>
+  </div>
+  <div class="row" style="font-family:'Gowun Batang'">
+    <p class="label">Gowun Batang · 400 / 700</p>
+    <div class="hero" style="font-weight:400">단언컨대 수학은 <b style="font-weight:700">케이매쓰</b></div>
+    <div class="h2" style="font-weight:400">2009년부터, 수학 한 과목만</div>
+    <p class="small">문제를 더 푸는 일보다, 무엇을 꺼낼지 아는 일 — 17년, 5~6개의 핵심 영역</p>
+  </div>
+  <div class="row" style="font-family:'Song Myung'">
+    <p class="label">Song Myung · 400 only</p>
+    <div class="hero" style="font-weight:400">단언컨대 수학은 <b style="font-weight:400">케이매쓰</b></div>
+    <div class="h2" style="font-weight:400">2009년부터, 수학 한 과목만</div>
+    <p class="small">문제를 더 푸는 일보다, 무엇을 꺼낼지 아는 일 — 17년, 5~6개의 핵심 영역</p>
+  </div>
+  <div class="row" style="font-family:'Nanum Myeongjo'">
+    <p class="label">Nanum Myeongjo · 400 / 800</p>
+    <div class="hero" style="font-weight:400">단언컨대 수학은 <b style="font-weight:800">케이매쓰</b></div>
+    <div class="h2">2009년부터, 수학 한 과목만</div>
+    <p class="small">문제를 더 푸는 일보다, 무엇을 꺼낼지 아는 일 — 17년, 5~6개의 핵심 영역</p>
+  </div>
+  <div class="row" style="font-family:Hahmlet">
+    <p class="label">Hahmlet 600 / 900 비교</p>
+    <div class="hero" style="font-weight:600">단언컨대 수학은 <b style="font-weight:900">케이매쓰</b></div>
+    <div class="h2" style="font-weight:700">2009년부터, 수학 한 과목만</div>
+  </div>
+  <div class="row">
+    <p class="label">Cormorant Garamond 악센트</p>
+    <p class="lat">K.Math Academy · Since 2009 · 01 02 03</p>
+    <p style="font-family:'Cormorant Garamond';font-size:56px;margin:8px 0 0;font-weight:600">17 <span style="font-style:italic">5~6</span> 2009</p>
+  </div>
+</body>
+</html>
