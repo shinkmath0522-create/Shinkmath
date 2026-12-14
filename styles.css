@@ -1423,6 +1423,7 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 560px) {
   .badge { font-size: 0.74rem; }
   .hero-seal { display: none; }
+  .hero-emblem { display: none; }
   .poster figcaption, .brand-band figcaption { font-size: 0.82rem; }
 }
 @media print {
