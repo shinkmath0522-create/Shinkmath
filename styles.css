@@ -886,6 +886,70 @@ section[id], footer[id] { scroll-margin-top: 90px; }
 .lightbox-close:hover { background: rgba(251, 247, 238, 0.2); }
 body.is-locked { overflow: hidden; }
 
+/* ---------- 네이버 플레이스 ---------- */
+.naver-n {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  background: #03c75a;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  flex: none;
+  text-indent: 0;
+}
+
+.map-links a.map-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--crimson-ink);
+  background: var(--cream);
+  border-color: var(--cream);
+  font-weight: 600;
+}
+.map-links a.map-place:hover {
+  color: var(--crimson-ink);
+  background: #fff;
+  border-color: #03c75a;
+}
+
+.btn-place {
+  margin-top: 1.15rem;
+  width: 100%;
+  background: var(--cream);
+  color: #1d1a1b;
+  border: 1px solid rgba(3, 199, 90, 0.55);
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8);
+}
+.btn-place:hover {
+  background: #fff;
+  border-color: #03c75a;
+  transform: translateY(-1px);
+}
+.btn-place .naver-n { width: 19px; height: 19px; font-size: 0.76rem; }
+
+.btn-naver {
+  border-color: rgba(3, 199, 90, 0.45);
+}
+.btn-naver:hover {
+  border-color: #03c75a;
+  color: #fff;
+  background: rgba(3, 199, 90, 0.14);
+}
+
+.call-note.tiny {
+  margin-top: 0.6rem;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  color: rgba(251, 247, 238, 0.5);
+}
+
 /* ---------- FAQ ---------- */
 .faq-list {
   border-top: 1px solid var(--line);
