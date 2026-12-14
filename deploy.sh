@@ -3,8 +3,8 @@
 # 사용: bash kmath-homepage/deploy.sh
 set -euo pipefail
 
-REPO="shinkmath0522-create/shinkmath0522-create.github.io"
-URL="https://shinkmath0522-create.github.io/"
+REPO="shinkmath0522-create/Shinkmath"
+URL="https://shinkmath0522-create.github.io/Shinkmath/"
 cd "$(dirname "$0")"
 
 echo "▶ 대상 저장소: $REPO"
