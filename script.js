@@ -1,0 +1,129 @@
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  root.classList.add("has-js");
+
+  /* ---------- mobile navigation ---------- */
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("primaryNav");
+
+  function closeNav() {
+    if (!nav || !toggle) return;
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    var label = toggle.querySelector(".sr-only");
+    if (label) label.textContent = "메뉴 열기";
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = toggle.querySelector(".sr-only");
+      if (label) label.textContent = open ? "메뉴 닫기" : "메뉴 열기";
+    });
+
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeNav();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNav();
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 960) closeNav();
+    });
+  }
+
+  /* ---------- footer year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- "지금 상담 가능?" badge (Asia/Seoul) ---------- */
+  var badge = document.getElementById("nowBadge");
+  if (badge) {
+    var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+    // 운영 시간: 화~금 15:00~22:00, 토·일 10:00~22:00, 월요일 휴무
+    var OPEN_MIN = { 0: 600, 2: 900, 3: 900, 4: 900, 5: 900, 6: 600 };
+    var CLOSE_MIN = 1320;
+
+    function kstParts() {
+      var fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      });
+      var out = {};
+      fmt.formatToParts(new Date()).forEach(function (p) {
+        if (p.type !== "literal") out[p.type] = p.value;
+      });
+      var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return { dow: map[out.weekday], h: parseInt(out.hour, 10), m: parseInt(out.minute, 10) };
+    }
+
+    function hhmm(min) {
+      var h = Math.floor(min / 60);
+      var m = min % 60;
+      return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+    }
+
+    try {
+      var now = kstParts();
+      var nowMin = now.h * 60 + now.m;
+      var openMinToday = OPEN_MIN[now.dow];
+
+      if (openMinToday !== undefined && nowMin >= openMinToday && nowMin < CLOSE_MIN) {
+        badge.dataset.state = "open";
+        badge.textContent = "지금 상담 가능 · " + hhmm(CLOSE_MIN) + "까지";
+      } else {
+        badge.dataset.state = "closed";
+        var next = null;
+        for (var i = 0; i <= 7; i++) {
+          var d = (now.dow + i) % 7;
+          if (OPEN_MIN[d] === undefined) continue;
+          if (i === 0 && OPEN_MIN[d] <= nowMin) continue; // 오늘은 이미 지난 시간
+          next = { d: d, min: OPEN_MIN[d], offset: i };
+          break;
+        }
+        if (next) {
+          var when = next.offset === 0 ? "오늘" : next.offset === 1 ? "내일" : DAYS[next.d] + "요일";
+          badge.textContent = "지금은 휴무 · " + when + " " + hhmm(next.min) + " 오픈";
+        } else {
+          badge.textContent = "사전 예약 상담";
+        }
+      }
+    } catch (err) {
+      badge.textContent = "사전 예약 상담";
+    }
+  }
+
+  /* ---------- gentle reveal on scroll ---------- */
+  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll(
+    ".sec-head, .card, .pullquote, .cur-card, .timetable-note, .person, .faculty-note, .visit-card, .faq-list"
+  );
+
+  if (!prefersReduced && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    targets.forEach(function (el, idx) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (idx % 4) * 70 + "ms";
+      io.observe(el);
+    });
+  }
+})();
