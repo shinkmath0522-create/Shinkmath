@@ -1,25 +1,34 @@
 /* =========================================================
    케이매쓰 수학학원 — K-Math Academy
-   Design language: deep navy · warm cream · muted gold · forest
+   Design language: Korea University crimson · warm ivory · academic gold · tiger crest
    ========================================================= */
 
 :root {
-  --navy: #0e2233;
-  --navy-2: #16304a;
-  --navy-3: #0a1926;
+  /* Korea University crimson · warm ivory · academic gold */
+  --crimson: #86001e;
+  --crimson-deep: #5e0014;
+  --crimson-ink: #43000e;
+  --crimson-lift: #a6192e;
   --cream: #fbf7ee;
-  --paper: #f4ecdd;
-  --paper-2: #efe5d2;
+  --paper: #f5eedf;
+  --paper-2: #efe6d3;
   --gold: #b4863a;
-  --gold-soft: #d9bb80;
-  --forest: #1d4a3a;
-  --ink: #17202a;
-  --muted: #5b6673;
-  --line: rgba(14, 34, 51, 0.14);
+  --gold-soft: #d8b978;
+  --cream-gold: #e7d2a2;
+  --ink: #1d1a1b;
+  --muted: #6b5c58;
+
+  /* legacy semantic aliases (navy/forest now map to crimson) */
+  --navy: var(--crimson);
+  --navy-2: var(--crimson-deep);
+  --navy-3: var(--crimson-ink);
+  --forest: var(--crimson-lift);
+
+  --line: rgba(94, 0, 20, 0.14);
   --line-dark: rgba(251, 247, 238, 0.16);
   --radius: 4px;
-  --shadow-sm: 0 1px 2px rgba(14, 34, 51, 0.06), 0 8px 24px -16px rgba(14, 34, 51, 0.35);
-  --shadow-md: 0 2px 4px rgba(14, 34, 51, 0.05), 0 24px 48px -28px rgba(14, 34, 51, 0.45);
+  --shadow-sm: 0 1px 2px rgba(94, 0, 20, 0.06), 0 8px 24px -16px rgba(94, 0, 20, 0.35);
+  --shadow-md: 0 2px 4px rgba(94, 0, 20, 0.05), 0 24px 48px -28px rgba(94, 0, 20, 0.45);
   --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", Georgia, serif;
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
@@ -92,7 +101,7 @@ button { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 25, 38, 0.92);
+  background: rgba(67, 0, 14, 0.92);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid var(--line-dark);
@@ -141,9 +150,8 @@ button { font: inherit; color: inherit; }
 .brand-text em {
   font-style: normal;
   font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  color: rgba(251, 247, 238, 0.55);
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(251, 247, 238, 0.58);
 }
 
 .nav {
@@ -393,19 +401,19 @@ button { font: inherit; color: inherit; }
 
 /* ---------- strip ---------- */
 .strip {
-  background: var(--navy-2);
-  color: var(--cream);
-  border-top: 1px solid rgba(217, 187, 128, 0.24);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .strip-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  background: var(--line-dark);
+  background: rgba(134, 0, 30, 0.12);
   padding-block: 0;
 }
 .strip-item {
-  background: var(--navy-2);
+  background: var(--paper);
   padding: 1.6rem 1.3rem;
   display: flex;
   flex-direction: column;
@@ -415,7 +423,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--serif);
   font-size: 1.6rem;
   font-weight: 500;
-  color: var(--gold-soft);
+  color: var(--crimson);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -423,14 +431,14 @@ button { font: inherit; color: inherit; }
   font-size: 0.72rem;
   font-family: var(--sans);
   font-weight: 500;
-  color: rgba(251, 247, 238, 0.55);
+  color: var(--muted);
   margin-left: 0.3rem;
   letter-spacing: 0.04em;
 }
 .strip-item p {
   font-size: 0.85rem;
   line-height: 1.6;
-  color: rgba(251, 247, 238, 0.72);
+  color: var(--muted);
 }
 
 /* ---------- sections ---------- */
@@ -464,7 +472,7 @@ button { font: inherit; color: inherit; }
 .curriculum,
 .faculty {
   background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
-  border-block: 1px solid rgba(14, 34, 51, 0.07);
+  border-block: 1px solid rgba(94, 0, 20, 0.07);
 }
 
 /* ---------- philosophy cards ---------- */
@@ -475,7 +483,7 @@ button { font: inherit; color: inherit; }
 
 .card {
   position: relative;
-  background: #fffdf8;
+  background: #fffcf5;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 2rem 1.65rem 1.85rem;
@@ -580,7 +588,7 @@ button { font: inherit; color: inherit; }
 }
 
 .cur-card {
-  background: #fffdf8;
+  background: #fffcf5;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.9rem 1.6rem;
@@ -596,8 +604,8 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--forest);
-  background: rgba(29, 74, 58, 0.09);
-  border: 1px solid rgba(29, 74, 58, 0.16);
+  background: rgba(166, 25, 46, 0.09);
+  border: 1px solid rgba(166, 25, 46, 0.16);
   padding: 0.25rem 0.6rem;
   border-radius: 2px;
   margin-bottom: 0.8rem;
@@ -640,7 +648,7 @@ button { font: inherit; color: inherit; }
   margin-top: 1.6rem;
   display: grid;
   gap: 1.3rem;
-  background: #fffdf8;
+  background: #fffcf5;
   border: 1px solid var(--line);
   border-left: 3px solid var(--gold);
   border-radius: var(--radius);
@@ -661,12 +669,12 @@ button { font: inherit; color: inherit; }
   gap: 1rem;
   font-size: 0.9rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px dashed rgba(14, 34, 51, 0.12);
+  border-bottom: 1px dashed rgba(94, 0, 20, 0.12);
 }
 .hours-mini > div:last-child { border-bottom: 0; padding-bottom: 0; }
 .hours-mini dt { color: var(--muted); }
 .hours-mini dd { font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 500; }
-.hours-mini dd.closed { color: #9a4a3c; font-weight: 500; }
+.hours-mini dd.closed { color: #8a3a30; font-weight: 500; }
 
 /* ---------- faculty ---------- */
 .faculty-grid {
@@ -674,7 +682,7 @@ button { font: inherit; color: inherit; }
   gap: 1.15rem;
 }
 .person {
-  background: #fffdf8;
+  background: #fffcf5;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.9rem 1.6rem;
@@ -708,7 +716,7 @@ button { font: inherit; color: inherit; }
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--forest);
-  background: rgba(29, 74, 58, 0.08);
+  background: rgba(166, 25, 46, 0.08);
   padding: 0.2rem 0.6rem;
   border-radius: 2px;
 }
@@ -865,7 +873,7 @@ button { font: inherit; color: inherit; }
 .now-badge[data-state="open"] {
   color: #9fe0b8;
   border-color: rgba(159, 224, 184, 0.45);
-  background: rgba(29, 74, 58, 0.35);
+  background: rgba(166, 25, 46, 0.35);
 }
 .now-badge[data-state="closed"] {
   color: #f0b9a8;
@@ -964,6 +972,173 @@ button { font: inherit; color: inherit; }
   color: rgba(251, 247, 238, 0.35);
 }
 
+/* ---------- crest, emblem, badge ---------- */
+.crest-line { display: block; width: 100%; height: 100%; }
+
+.brand-crest {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 48px;
+  color: var(--gold-soft);
+  flex-shrink: 0;
+}
+
+.hero-emblem {
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(540px, 60vw);
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.72rem 0.34rem 0.58rem;
+  border: 1px solid rgba(216, 185, 120, 0.4);
+  border-radius: 2px;
+  background: rgba(216, 185, 120, 0.08);
+  color: rgba(251, 247, 238, 0.92);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.badge svg { width: 12px; height: 14px; flex: none; color: var(--gold-soft); }
+.badge.on-light {
+  border-color: rgba(134, 0, 30, 0.22);
+  background: rgba(134, 0, 30, 0.05);
+  color: #4c1c22;
+}
+.badge.on-light svg { color: var(--crimson); }
+
+/* hero claim */
+.hero h1 .claim-sub { display: block; }
+
+.hero-deck {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.03em;
+  color: rgba(251, 247, 238, 0.94);
+  margin-bottom: 1.15rem;
+}
+
+.hero-seal {
+  position: absolute;
+  left: -1.3rem;
+  bottom: 3.2rem;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 34%, #fffdf6 0%, #f4e8d1 72%, #e6d4b2 100%);
+  border: 1px solid rgba(180, 134, 58, 0.5);
+  box-shadow: 0 18px 34px -14px rgba(28, 0, 6, 0.72);
+}
+.hero-seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(134, 0, 30, 0.26);
+}
+.hero-seal img { width: 46px; height: auto; }
+
+/* signature slogan band */
+.slogan-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(720px 300px at 50% 130%, rgba(180, 134, 58, 0.24), transparent 70%),
+    linear-gradient(180deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+  color: var(--cream);
+  text-align: center;
+  padding-block: clamp(2.9rem, 6vw, 4.6rem);
+  border-block: 1px solid rgba(216, 185, 120, 0.26);
+}
+.slogan-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(251, 247, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 247, 238, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 130% at 50% 50%, #000 8%, transparent 74%);
+  -webkit-mask-image: radial-gradient(70% 130% at 50% 50%, #000 8%, transparent 74%);
+  pointer-events: none;
+}
+.slogan-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 210px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.slogan-band .slogan {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 5vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+}
+.slogan-band .slogan em {
+  font-style: normal;
+  color: var(--gold-soft);
+}
+.slogan-band .slogan-sub {
+  position: relative;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.13em;
+  color: rgba(251, 247, 238, 0.66);
+}
+
+/* faculty crest */
+.person { position: relative; }
+.person-crest {
+  position: absolute;
+  right: 1.3rem;
+  top: 1.3rem;
+  width: 44px;
+  height: auto;
+  opacity: 0.9;
+}
+.person-sign {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(134, 0, 30, 0.14);
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  color: var(--crimson);
+  letter-spacing: -0.02em;
+}
+
+.foot-crest {
+  width: 30px;
+  height: 36px;
+  color: var(--gold-soft);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
 /* ---------- motion ---------- */
 .has-js .reveal {
   opacity: 0;
@@ -1053,4 +1228,20 @@ button { font: inherit; color: inherit; }
   body { background: #fff; color: #000; }
   .hero, .visit, .pullquote, .faculty-note { background: #fff !important; color: #000 !important; }
   .hero h1, .hero-lead, .visit .sec-head h2, .visit .sec-lead { color: #000 !important; }
+}
+
+/* ---------- crest responsive ---------- */
+@media (max-width: 959px) {
+  .hero-emblem { opacity: 0.06; width: 78vw; right: -12%; }
+  .hero-seal { left: auto; right: 0.4rem; bottom: 2.4rem; width: 74px; height: 74px; }
+  .hero-seal img { width: 36px; }
+  .slogan-mark { width: 170px; }
+}
+@media (max-width: 560px) {
+  .badge { font-size: 0.74rem; }
+  .hero-seal { display: none; }
+  .person-crest { width: 36px; right: 1rem; top: 1rem; }
+}
+@media print {
+  .slogan-mark, .hero-emblem, .person-crest, .hero-seal { display: none !important; }
 }
