@@ -35,7 +35,7 @@ python3 -m http.server 8000
 
 ## GitHub Pages 배포
 
-도메인이 `https://shinkmath0522-create.github.io/` 이므로 저장소 이름은 반드시
+도메인이 `https://shinkmath0522-create.github.io/Shinkmath/` 이므로 저장소 이름은 반드시
 `shinkmath0522-create.github.io` 여야 합니다.
 
 ```bash
@@ -51,7 +51,7 @@ gh api repos/shinkmath0522-create/shinkmath0522-create.github.io/pages \
   -X POST -f build_type=legacy -f "source[branch]=main" -f "source[path]=/"
 ```
 
-배포 후 1~2분 뒤 `https://shinkmath0522-create.github.io/` 에서 확인합니다.
+배포 후 1~2분 뒤 `https://shinkmath0522-create.github.io/Shinkmath/` 에서 확인합니다.
 
 > 네이버 서치어드바이저 · 구글 서치콘솔에 사이트를 등록하고 `sitemap.xml`을 제출하면
 > '안산 고잔동 수학학원' 검색 노출에 도움이 됩니다.

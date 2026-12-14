@@ -14,4 +14,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://shinkmath0522-create.github.io/sitemap.xml
+Sitemap: https://shinkmath0522-create.github.io/Shinkmath/sitemap.xml
