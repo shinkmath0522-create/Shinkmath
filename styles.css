@@ -1424,7 +1424,7 @@ body.is-locked { overflow: hidden; }
 .slogan-band .slogan {
   position: relative;
   font-family: var(--display);
-  font-size: clamp(1.55rem, 4.3vw, 3.4rem);
+  font-size: clamp(1.85rem, 4.3vw, 3.4rem);
   font-weight: 400;
   letter-spacing: -0.004em;
   line-height: 1.34;
