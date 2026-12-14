@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 244" role="img" aria-label="케이매쓰 문장 윤곽 — 방패와 王">
+  <title>케이매쓰 수학학원 문장 윤곽</title>
+  <g fill="none" stroke="#E7D2A2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 5 182 33v93c0 50-37 84-82 106-45-22-82-56-82-106V33Z" stroke-width="2.4"/>
+    <path d="M100 15 173 40v86c0 44-33 75-73 95-40-20-73-51-73-95V40Z" stroke-width="0.9" opacity="0.55"/>
+    <g stroke-width="4.4">
+      <path d="M78 72h44"/>
+      <path d="M85 90h30" stroke-width="3.4"/>
+      <path d="M74 108h52"/>
+      <path d="M100 70v40" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

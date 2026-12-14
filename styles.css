@@ -711,7 +711,9 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.02em;
 }
 .person-line {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-block: 0.65rem 1rem;
   font-size: 0.86rem;
   font-weight: 500;
@@ -719,6 +721,12 @@ button { font: inherit; color: inherit; }
   background: rgba(166, 25, 46, 0.08);
   padding: 0.2rem 0.6rem;
   border-radius: 2px;
+}
+.person-line svg {
+  width: 13px;
+  height: 16px;
+  flex: none;
+  color: var(--crimson);
 }
 .person p:last-child {
   font-size: 0.93rem;
@@ -986,11 +994,11 @@ button { font: inherit; color: inherit; }
 
 .hero-emblem {
   position: absolute;
-  right: -2%;
+  right: -1%;
   top: 50%;
   translate: 0 -50%;
-  width: min(540px, 60vw);
-  opacity: 0.09;
+  width: min(500px, 54vw);
+  opacity: 0.16;
   pointer-events: none;
   z-index: -1;
 }
@@ -1056,7 +1064,7 @@ button { font: inherit; color: inherit; }
   border-radius: 50%;
   border: 1px solid rgba(134, 0, 30, 0.26);
 }
-.hero-seal img { width: 46px; height: auto; }
+.hero-seal .crest-line { width: 50px; height: 60px; color: var(--crimson); }
 
 /* signature slogan band */
 .slogan-band {
@@ -1087,8 +1095,8 @@ button { font: inherit; color: inherit; }
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  width: 210px;
-  opacity: 0.08;
+  width: 230px;
+  opacity: 0.2;
   pointer-events: none;
 }
 .slogan-band .slogan {
@@ -1117,9 +1125,10 @@ button { font: inherit; color: inherit; }
   position: absolute;
   right: 1.3rem;
   top: 1.3rem;
-  width: 44px;
-  height: auto;
-  opacity: 0.9;
+  width: 38px;
+  height: 46px;
+  color: var(--crimson);
+  opacity: 0.75;
 }
 .person-sign {
   margin-top: 1.1rem;
@@ -1232,9 +1241,9 @@ button { font: inherit; color: inherit; }
 
 /* ---------- crest responsive ---------- */
 @media (max-width: 959px) {
-  .hero-emblem { opacity: 0.06; width: 78vw; right: -12%; }
+  .hero-emblem { opacity: 0.12; width: 74vw; right: -14%; }
   .hero-seal { left: auto; right: 0.4rem; bottom: 2.4rem; width: 74px; height: 74px; }
-  .hero-seal img { width: 36px; }
+  .hero-seal .crest-line { width: 38px; height: 46px; }
   .slogan-mark { width: 170px; }
 }
 @media (max-width: 560px) {
