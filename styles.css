@@ -96,6 +96,9 @@ button { font: inherit; color: inherit; }
 .wrap { width: var(--wrap); margin-inline: auto; }
 .narrow { max-width: 880px; }
 
+/* 앵커로 이동할 때 고정 헤더에 제목이 가리지 않도록 */
+section[id], footer[id] { scroll-margin-top: 90px; }
+
 /* ---------- header ---------- */
 .site-head {
   position: sticky;
@@ -1412,7 +1415,7 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- crest responsive ---------- */
 @media (max-width: 959px) {
-  .hero-emblem { opacity: 0.12; width: 74vw; right: -14%; }
+  .hero-emblem { opacity: 0.07; width: 62vw; right: -10%; }
   .hero-seal { left: auto; right: 0.4rem; bottom: 2.4rem; width: 74px; height: 74px; }
   .hero-seal img { width: 38px; height: 48px; }
   .slogan-mark { width: 170px; }
