@@ -1,6 +1,7 @@
 # 케이매쓰 수학학원 공식 홈페이지
 
-안산 단원구 고잔동 **케이매쓰 수학학원(K-Math Academy)** 공식 홈페이지입니다.
+안산 단원구 고잔동 **케이매쓰 수학학원(Kmath Academy)** 공식 홈페이지입니다.
+시그니처 슬로건은 **“단언컨대 수학은 Kmath”** 이고, 고려대 크림슨 · 호랑이(王) · 포물선 문장으로 디자인했습니다.
 빌드 도구 없이 동작하는 정적 사이트(HTML + CSS + 소량의 JS)로, GitHub Pages에 그대로 배포할 수 있습니다.
 
 ## 구성
@@ -8,12 +9,15 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 메인 페이지 (히어로 · 교육 철학 · 커리큘럼 · 원장진 · 학부모 FAQ · 오시는 길) |
-| `styles.css` | 디자인 시스템 (네이비 · 크림 · 골드 · 포레스트), 모바일 우선 반응형 |
+| `styles.css` | 디자인 시스템 (고려대 크림슨 · 아이보리 · 아카데믹 골드), 모바일 우선 반응형 |
 | `script.js` | 모바일 메뉴, 운영시간 기반 '지금 상담 가능' 표시, 스크롤 등장 효과 |
 | `404.html` | 오류 페이지 |
 | `assets/math-concept.jpg` | 히어로 삽화 |
 | `assets/og-cover.jpg` | SNS 공유 이미지 (1200×630) |
-| `assets/favicon.svg` | 파비콘 |
+| `assets/favicon.svg` | 파비콘 (크림슨 방패 · 王) |
+| `assets/crest.svg` | 크림슨 문장 — 호랑이 얼굴 · 王 · 포물선 |
+| `assets/crest-mark.svg` | 문장 워터마크용 모노크롬 방패 윤곽 |
+| `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
 | `robots.txt` / `sitemap.xml` | 검색 · AI 검색(GEO) 대응 |
 | `.nojekyll` | GitHub Pages Jekyll 처리 생략 |
 
