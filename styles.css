@@ -245,6 +245,9 @@ button { font: inherit; color: inherit; }
   align-items: center;
 }
 
+.hero-copy,
+.hero-figure { min-width: 0; }
+
 .eyebrow {
   display: flex;
   align-items: center;
