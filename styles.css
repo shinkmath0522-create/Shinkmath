@@ -502,11 +502,12 @@ section[id], footer[id] { scroll-margin-top: 90px; }
   letter-spacing: -0.035em;
 }
 .strip-num .fig {
-  font-family: var(--accent);
-  font-weight: 600;
-  font-size: 1.6em;
-  letter-spacing: 0.008em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.42em;
+  letter-spacing: -0.04em;
   font-feature-settings: "lnum" 1;
+  font-variant-numeric: tabular-nums;
   margin-right: 0.02em;
 }
 .strip-num small {
@@ -1431,10 +1432,10 @@ body.is-locked { overflow: hidden; }
 .slogan-band .slogan {
   position: relative;
   font-family: var(--poster);
-  font-size: clamp(1.5rem, 4.35vw, 3.45rem);
+  font-size: clamp(1.5rem, 4.9vw, 3.95rem);
   font-weight: 400;
   letter-spacing: -0.045em;
-  line-height: 1.2;
+  line-height: 1.18;
   text-shadow: 0 14px 34px rgba(28, 0, 6, 0.45);
 }
 .slogan-band .slogan em {
