@@ -964,10 +964,10 @@ button { font: inherit; color: inherit; }
 /* ---------- motion ---------- */
 .has-js .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  translate: 0 16px;
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.has-js .reveal.is-in { opacity: 1; transform: none; }
+.has-js .reveal.is-in { opacity: 1; translate: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -975,7 +975,7 @@ button { font: inherit; color: inherit; }
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-  .has-js .reveal { opacity: 1; transform: none; }
+  .has-js .reveal { opacity: 1; translate: none; }
 }
 
 /* ============ larger screens ============ */
