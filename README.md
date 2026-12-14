@@ -1,25 +1,37 @@
 # 케이매쓰 수학학원 공식 홈페이지
 
 안산 단원구 고잔동 **케이매쓰 수학학원(Kmath Academy)** 공식 홈페이지입니다.
-시그니처 슬로건은 **“단언컨대 수학은 Kmath”** 이고, 고려대 크림슨 · 호랑이(王) · 포물선 문장으로 디자인했습니다.
+시그니처 슬로건은 **“단언컨대 수학은 Kmath”** 이고, 고려대 크림슨 · **학원 정식 마크(K.MATH 심화수학케이매쓰 2009 방패 호랑이)** 로 디자인했습니다.
 빌드 도구 없이 동작하는 정적 사이트(HTML + CSS + 소량의 JS)로, GitHub Pages에 그대로 배포할 수 있습니다.
 
 ## 구성
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 메인 페이지 (히어로 · 교육 철학 · 커리큘럼 · 원장진 · 학부모 FAQ · 오시는 길) |
+| `index.html` | 메인 페이지 (히어로 · 교육 철학 · 커리큘럼 · 합격 실적 · 원장진 · 학부모 FAQ · 오시는 길) |
 | `styles.css` | 디자인 시스템 (고려대 크림슨 · 아이보리 · 아카데믹 골드), 모바일 우선 반응형 |
-| `script.js` | 모바일 메뉴, 운영시간 기반 '지금 상담 가능' 표시, 스크롤 등장 효과 |
+| `script.js` | 모바일 메뉴, 운영시간 기반 '지금 상담 가능' 표시, 현수막·포스터 라이트박스, 스크롤 등장 효과 |
 | `404.html` | 오류 페이지 |
+| `assets/kmath-emblem.png` | **학원 정식 마크** — 간판 사진에서 추출한 `K.MATH 심화수학케이매쓰 2009` 방패 문장 (투명 PNG). 헤더·히어로·슬로건 배너·푸터·404에 사용 |
+| `assets/favicon.ico` / `favicon.png` | 마크 기반 파비콘 (16·32·48 / 512) |
+| `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180, 마크) |
+| `assets/og-cover.jpg` | SNS 공유 이미지 (1200×630, 마크 포함) |
+| `assets/director-shin.jpg` / `director-bae.jpg` | 신현웅 원장 · 배현주 부원장 실제 포스터 (원장진 섹션) |
+| `assets/poster-*.jpg` | 학원 현수막·포스터 — `history-red`(합격 명단), `medical`(의대진학 2021~2024), `list-navy`, `brand-navy`, `philosophy`, `directors-red` |
 | `assets/math-concept.jpg` | 히어로 삽화 |
-| `assets/og-cover.jpg` | SNS 공유 이미지 (1200×630) |
-| `assets/favicon.svg` | 파비콘 (크림슨 방패 · 王) |
-| `assets/crest.svg` | 크림슨 문장 — 호랑이 얼굴 · 王 · 포물선 |
-| `assets/crest-mark.svg` | 문장 워터마크용 모노크롬 방패 윤곽 |
-| `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
+| `assets/crest.svg` · `crest-mark.svg` · `favicon.svg` | 2026-12-14 이전에 직접 그린 임시 문장 — **지금은 쓰지 않습니다** (실제 마크로 교체) |
 | `robots.txt` / `sitemap.xml` | 검색 · AI 검색(GEO) 대응 |
 | `.nojekyll` | GitHub Pages Jekyll 처리 생략 |
+
+## 이미지 자산 다시 만들기
+
+원본 사진은 `attachments/2026-12-14/`에 있습니다. 마크 추출·아이콘·OG 카드·포스터 리사이즈는
+`work/kmath-images/build_assets.py`가 전부 처리합니다(마크 원본: `63622-…jpg`, 의대진학 포스터는
+맨 아래 옛 주소 띠를 잘라내고 저장).
+
+```bash
+python3 work/kmath-images/build_assets.py
+```
 
 ## SEO · GEO
 
@@ -63,4 +75,8 @@ gh api repos/shinkmath0522-create/shinkmath0522-create.github.io/pages \
 ## 내용 수정 시 주의
 
 - 수강료, 합격 실적, 학생 수 등 **확인되지 않은 수치는 넣지 않았습니다.** 추가하려면 원장님 확인이 필요합니다.
+  (합격 실적 섹션은 학원 현수막·포스터 이미지를 그대로 걸었고, 인원수 같은 수치는 옮겨 적지 않았습니다.)
+- **의대진학 포스터(`poster-medical.jpg`)에는 옛 주소(광덕동로 91 시티프라자 502호)가 있는
+  맨 아래 검은 띠를 잘라내고 저장했습니다.** 원본을 다시 쓰거나 포스터를 교체할 때 같은 처리를 해 주세요.
 - 주소·전화·운영시간을 바꾸면 `index.html` 본문, JSON-LD, `404.html`, `README`를 함께 수정합니다.
+- 현수막 이미지에 `data-lightbox`를 달면 클릭 시 라이트박스로 크게 볼 수 있습니다(JS 없으면 새 탭).

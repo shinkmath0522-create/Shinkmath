@@ -749,6 +749,140 @@ button { font: inherit; color: inherit; }
 }
 .faculty-note p { font-size: 0.92rem; line-height: 1.85; }
 
+/* ---------- results: 실제 현수막 · 포스터 ---------- */
+.results {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+  border-top: 1px solid var(--line);
+}
+
+.brand-band {
+  margin: 0 0 clamp(1.8rem, 3.4vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fffcf5;
+  box-shadow: var(--shadow-sm);
+}
+.brand-band .poster-link { display: block; }
+.brand-band img { width: 100%; height: auto; display: block; }
+.brand-band figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.poster-grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.poster {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fffcf5;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.poster-link {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.poster-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.poster-link::after {
+  content: "크게 보기";
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  background: rgba(67, 0, 14, 0.78);
+  border: 1px solid rgba(216, 185, 120, 0.45);
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.poster-link:hover::after,
+.poster-link:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+.poster figcaption,
+.poster .cap {
+  padding: 0.95rem 1.05rem 1.1rem;
+  font-size: 0.87rem;
+  line-height: 1.7;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.poster figcaption strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(28, 0, 6, 0.94);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.lightbox.is-open { display: flex; }
+.lightbox img {
+  max-width: min(1080px, 96vw);
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: var(--cream);
+  border: 1px solid rgba(216, 185, 120, 0.35);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.lightbox-close {
+  position: absolute;
+  top: clamp(0.8rem, 3vw, 1.8rem);
+  right: clamp(0.8rem, 3vw, 1.8rem);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--cream);
+  background: rgba(251, 247, 238, 0.1);
+  border: 1px solid rgba(216, 185, 120, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(251, 247, 238, 0.2); }
+body.is-locked { overflow: hidden; }
+
 /* ---------- FAQ ---------- */
 .faq-list {
   border-top: 1px solid var(--line);
@@ -988,8 +1122,18 @@ button { font: inherit; color: inherit; }
   place-items: center;
   width: 42px;
   height: 48px;
-  color: var(--gold-soft);
+  padding: 3px;
+  background: var(--cream);
+  border: 1px solid rgba(216, 185, 120, 0.55);
+  border-radius: 2px;
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.7);
   flex-shrink: 0;
+}
+.brand-crest img,
+.foot-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .hero-emblem {
@@ -998,7 +1142,8 @@ button { font: inherit; color: inherit; }
   top: 50%;
   translate: 0 -50%;
   width: min(480px, 52vw);
-  opacity: 0.13;
+  opacity: 0.14;
+  filter: brightness(0) invert(1);
   pointer-events: none;
   z-index: -1;
 }
@@ -1064,7 +1209,7 @@ button { font: inherit; color: inherit; }
   border-radius: 50%;
   border: 1px solid rgba(134, 0, 30, 0.26);
 }
-.hero-seal .crest-line { width: 50px; height: 60px; color: var(--crimson); }
+.hero-seal img { width: 46px; height: 59px; object-fit: contain; }
 
 /* signature slogan band */
 .slogan-band {
@@ -1096,7 +1241,8 @@ button { font: inherit; color: inherit; }
   top: 50%;
   translate: -50% -50%;
   width: 264px;
-  opacity: 0.11;
+  opacity: 0.1;
+  filter: brightness(0) invert(1);
   pointer-events: none;
 }
 .slogan-band .slogan {
@@ -1119,17 +1265,23 @@ button { font: inherit; color: inherit; }
   color: rgba(251, 247, 238, 0.66);
 }
 
-/* faculty crest */
-.person { position: relative; }
-.person-crest {
-  position: absolute;
-  right: 1.3rem;
-  top: 1.3rem;
-  width: 38px;
-  height: 46px;
-  color: var(--crimson);
-  opacity: 0.75;
+/* faculty — 실제 원장 포스터 */
+.person {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
 }
+.person-photo {
+  margin: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.person-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.person-body { padding: 1.5rem 1.5rem 1.75rem; }
 .person-sign {
   margin-top: 1.1rem;
   padding-top: 0.9rem;
@@ -1141,10 +1293,14 @@ button { font: inherit; color: inherit; }
 }
 
 .foot-crest {
-  width: 30px;
-  height: 36px;
-  color: var(--gold-soft);
-  opacity: 0.9;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 46px;
+  padding: 3px;
+  background: var(--cream);
+  border: 1px solid rgba(216, 185, 120, 0.5);
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
@@ -1171,6 +1327,11 @@ button { font: inherit; color: inherit; }
   .strip-item { padding: 1.8rem 1.5rem; }
   .timetable-note { grid-template-columns: 1.1fr 1fr; align-items: center; }
   .foot-inner { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+@media (min-width: 760px) {
+  .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .poster.span-2 { grid-column: 1 / -1; }
 }
 
 @media (min-width: 860px) {
@@ -1243,14 +1404,14 @@ button { font: inherit; color: inherit; }
 @media (max-width: 959px) {
   .hero-emblem { opacity: 0.12; width: 74vw; right: -14%; }
   .hero-seal { left: auto; right: 0.4rem; bottom: 2.4rem; width: 74px; height: 74px; }
-  .hero-seal .crest-line { width: 38px; height: 46px; }
+  .hero-seal img { width: 38px; height: 48px; }
   .slogan-mark { width: 170px; }
 }
 @media (max-width: 560px) {
   .badge { font-size: 0.74rem; }
   .hero-seal { display: none; }
-  .person-crest { width: 36px; right: 1rem; top: 1rem; }
+  .poster figcaption, .brand-band figcaption { font-size: 0.82rem; }
 }
 @media print {
-  .slogan-mark, .hero-emblem, .person-crest, .hero-seal { display: none !important; }
+  .slogan-mark, .hero-emblem, .hero-seal, .lightbox { display: none !important; }
 }

@@ -101,10 +101,60 @@
     }
   }
 
+  /* ---------- 현수막·포스터 크게 보기 ---------- */
+  var zoomLinks = document.querySelectorAll("[data-lightbox]");
+  if (zoomLinks.length) {
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "사진 크게 보기");
+    box.innerHTML =
+      '<button class="lightbox-close" type="button" aria-label="닫기">×</button><img alt="">';
+    document.body.appendChild(box);
+
+    var boxImg = box.querySelector("img");
+    var closeBtn = box.querySelector(".lightbox-close");
+    var lastFocus = null;
+
+    function openBox(link) {
+      var source = link.querySelector("img");
+      boxImg.src = link.getAttribute("href");
+      boxImg.alt = source ? source.alt : "";
+      box.classList.add("is-open");
+      document.body.classList.add("is-locked");
+      lastFocus = document.activeElement;
+      closeBtn.focus();
+    }
+
+    function closeBox() {
+      box.classList.remove("is-open");
+      document.body.classList.remove("is-locked");
+      boxImg.removeAttribute("src");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    Array.prototype.forEach.call(zoomLinks, function (link) {
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // 새 탭 열기는 그대로 둔다
+        e.preventDefault();
+        openBox(link);
+      });
+    });
+
+    box.addEventListener("click", function (e) {
+      if (e.target === box || e.target === closeBtn) closeBox();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && box.classList.contains("is-open")) closeBox();
+    });
+  }
+
   /* ---------- gentle reveal on scroll ---------- */
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var targets = document.querySelectorAll(
-    ".sec-head, .card, .pullquote, .cur-card, .timetable-note, .person, .faculty-note, .visit-card, .faq-list"
+    ".sec-head, .card, .pullquote, .cur-card, .timetable-note, .person, .faculty-note, .visit-card, .faq-list, .poster, .brand-band"
   );
 
   if (!prefersReduced && "IntersectionObserver" in window) {
