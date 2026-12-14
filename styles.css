@@ -1142,7 +1142,7 @@ body.is-locked { overflow: hidden; }
   top: 50%;
   translate: 0 -50%;
   width: min(480px, 52vw);
-  opacity: 0.14;
+  opacity: 0.11;
   filter: brightness(0) invert(1);
   pointer-events: none;
   z-index: -1;
@@ -1240,7 +1240,7 @@ body.is-locked { overflow: hidden; }
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  width: 264px;
+  width: 176px;
   opacity: 0.1;
   filter: brightness(0) invert(1);
   pointer-events: none;
@@ -1275,10 +1275,14 @@ body.is-locked { overflow: hidden; }
   margin: 0;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
 }
 .person-photo img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
   display: block;
 }
 .person-body { padding: 1.5rem 1.5rem 1.75rem; }
@@ -1329,10 +1333,16 @@ body.is-locked { overflow: hidden; }
   .foot-inner { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .poster.span-2 { grid-column: 1 / -1; }
+  .poster.full-sm { grid-column: 1 / -1; }
 }
+@media (min-width: 1000px) {
+  .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .poster.full-sm { grid-column: auto; }
+}
+
+.poster.wide { grid-column: 1 / -1; }
 
 @media (min-width: 860px) {
   .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
