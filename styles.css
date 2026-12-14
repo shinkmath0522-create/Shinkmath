@@ -997,8 +997,8 @@ button { font: inherit; color: inherit; }
   right: -1%;
   top: 50%;
   translate: 0 -50%;
-  width: min(500px, 54vw);
-  opacity: 0.16;
+  width: min(480px, 52vw);
+  opacity: 0.13;
   pointer-events: none;
   z-index: -1;
 }
@@ -1095,8 +1095,8 @@ button { font: inherit; color: inherit; }
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  width: 230px;
-  opacity: 0.2;
+  width: 264px;
+  opacity: 0.11;
   pointer-events: none;
 }
 .slogan-band .slogan {
