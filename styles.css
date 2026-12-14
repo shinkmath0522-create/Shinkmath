@@ -290,9 +290,9 @@ section[id], footer[id] { scroll-margin-top: 90px; }
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-soft);
   margin-bottom: 1.4rem;
@@ -491,17 +491,17 @@ section[id], footer[id] { scroll-margin-top: 90px; }
 }
 .strip-num {
   font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.4rem;
+  font-weight: 500;
   color: var(--crimson);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 .strip-num .fig {
   font-family: var(--accent);
   font-weight: 600;
-  font-size: 1.44em;
-  letter-spacing: 0;
+  font-size: 1.6em;
+  letter-spacing: 0.008em;
   font-feature-settings: "lnum" 1;
   margin-right: 0.02em;
 }
@@ -525,7 +525,7 @@ section[id], footer[id] { scroll-margin-top: 90px; }
 .sec-head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .sec-head h2 {
   font-family: var(--display);
-  font-size: clamp(1.65rem, 4.1vw, 2.55rem);
+  font-size: clamp(1.65rem, 4.2vw, 2.75rem);
   font-weight: 600;
   line-height: 1.36;
   letter-spacing: -0.024em;
@@ -1423,21 +1423,21 @@ body.is-locked { overflow: hidden; }
 }
 .slogan-kicker {
   position: relative;
-  margin-bottom: 0.95rem;
+  margin-top: 1.15rem;
   font-family: var(--accent);
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: rgba(216, 185, 120, 0.78);
+  color: rgba(216, 185, 120, 0.7);
 }
 .slogan-band .slogan {
   position: relative;
   font-family: var(--display);
-  font-size: clamp(1.5rem, 4.9vw, 3.05rem);
+  font-size: clamp(1.55rem, 4.3vw, 3.4rem);
   font-weight: 300;
   letter-spacing: -0.008em;
-  line-height: 1.32;
+  line-height: 1.3;
 }
 .slogan-band .slogan em {
   font-style: normal;
