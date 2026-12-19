@@ -151,10 +151,146 @@
     });
   }
 
+  /* ---------- 자료실 · 관리자 업로드 모달 ---------- */
+  var adminOpen = document.getElementById("adminOpen");
+  var adminModal = document.getElementById("adminModal");
+  if (adminOpen && adminModal) {
+    var adminDialog = adminModal.querySelector(".admin-dialog");
+    var adminClose = document.getElementById("adminClose");
+    var adminLogin = document.getElementById("adminLogin");
+    var adminGranted = document.getElementById("adminGranted");
+    var adminForm = document.getElementById("adminForm");
+    var adminPassword = document.getElementById("adminPassword");
+    var adminError = document.getElementById("adminError");
+    var adminSubmit = document.getElementById("adminSubmit");
+    var adminGo = adminGranted ? adminGranted.querySelector(".admin-go") : null;
+    // 입력한 비밀번호의 SHA-256 해시와 대조한다 (평문 비밀번호는 코드에 두지 않는다).
+    var ADMIN_HASH = "609902f4bc8cf2fe4ddbe36c2c6bceb557be4297d74d86af889a12b939a44fed";
+    var adminLastFocus = null;
+
+    var adminReset = function () {
+      adminForm.reset();
+      adminError.hidden = true;
+      adminError.textContent = "";
+      adminPassword.classList.remove("is-invalid");
+      adminPassword.removeAttribute("aria-invalid");
+      adminLogin.hidden = false;
+      adminGranted.hidden = true;
+      adminSubmit.disabled = false;
+      adminSubmit.textContent = "확인";
+    };
+
+    var adminShowError = function (message) {
+      adminError.textContent = message;
+      adminError.hidden = false;
+      adminPassword.classList.add("is-invalid");
+      adminPassword.setAttribute("aria-invalid", "true");
+    };
+
+    var adminClearError = function () {
+      if (adminError.hidden) return;
+      adminError.hidden = true;
+      adminError.textContent = "";
+      adminPassword.classList.remove("is-invalid");
+      adminPassword.removeAttribute("aria-invalid");
+    };
+
+    var openAdmin = function () {
+      adminReset();
+      adminLastFocus = document.activeElement;
+      adminModal.hidden = false;
+      document.body.classList.add("is-locked");
+      adminPassword.focus();
+    };
+
+    var closeAdmin = function () {
+      adminModal.hidden = true;
+      document.body.classList.remove("is-locked");
+      adminPassword.value = "";
+      if (adminLastFocus && adminLastFocus.focus) adminLastFocus.focus();
+    };
+
+    var toHex = function (buffer) {
+      return Array.prototype.map.call(new Uint8Array(buffer), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    };
+
+    adminOpen.addEventListener("click", openAdmin);
+    adminClose.addEventListener("click", closeAdmin);
+
+    adminModal.addEventListener("click", function (e) {
+      if (e.target === adminModal) closeAdmin();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (adminModal.hidden) return;
+      if (e.key === "Escape") {
+        closeAdmin();
+        return;
+      }
+      if (e.key === "Tab" && adminDialog) {
+        var focusables = Array.prototype.filter.call(
+          adminDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+          function (el) { return !el.disabled && el.offsetParent !== null; }
+        );
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    adminPassword.addEventListener("input", adminClearError);
+
+    adminForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var value = adminPassword.value.trim();
+      if (!value) {
+        adminShowError("비밀번호를 입력해 주세요.");
+        adminPassword.focus();
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+        adminShowError("보안 연결(HTTPS)에서만 확인할 수 있습니다. 케이매쓰 홈페이지 주소로 다시 열어 주세요.");
+        return;
+      }
+      adminClearError();
+      adminSubmit.disabled = true;
+      adminSubmit.textContent = "확인 중…";
+      window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))
+        .then(function (buf) {
+          adminSubmit.disabled = false;
+          adminSubmit.textContent = "확인";
+          if (toHex(buf) === ADMIN_HASH) {
+            adminPassword.value = "";
+            adminLogin.hidden = true;
+            adminGranted.hidden = false;
+            if (adminGo) adminGo.focus();
+          } else {
+            adminPassword.value = "";
+            adminShowError("비밀번호가 올바르지 않습니다. 다시 확인해 주세요.");
+            adminPassword.focus();
+          }
+        })
+        .catch(function () {
+          adminSubmit.disabled = false;
+          adminSubmit.textContent = "확인";
+          adminShowError("확인 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.");
+        });
+    });
+  }
+
   /* ---------- gentle reveal on scroll ---------- */
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var targets = document.querySelectorAll(
-    ".sec-head, .card, .pullquote, .cur-card, .timetable-note, .person, .faculty-note, .visit-card, .faq-list, .poster, .brand-band"
+    ".sec-head, .card, .pullquote, .cur-card, .timetable-note, .person, .faculty-note, .materials-board, .visit-card, .faq-list, .poster, .brand-band"
   );
 
   if (!prefersReduced && "IntersectionObserver" in window) {

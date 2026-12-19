@@ -1114,6 +1114,226 @@ body.is-locked { overflow: hidden; }
   text-underline-offset: 3px;
 }
 
+/* ---------- materials (자료실) ---------- */
+.materials-board {
+  position: relative;
+  background: #fffcf5;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.materials-board::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 55%, rgba(180, 134, 58, 0) 100%);
+}
+.materials-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(245, 238, 223, 0.65) 0%, rgba(255, 252, 245, 0) 100%);
+}
+.materials-bar-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.materials-bar-label strong {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.materials-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(180, 134, 58, 0.18);
+  flex: none;
+}
+.materials-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  background: transparent;
+  border: 1px solid rgba(94, 0, 20, 0.22);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--crimson);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.materials-admin-btn svg { width: 14px; height: 14px; }
+.materials-admin-btn:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--cream);
+}
+.materials-frame {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+.materials-frame iframe {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
+  background: #fff;
+}
+.materials-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+  padding: 1.15rem 1.4rem;
+}
+.materials-foot p {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.btn-crimson {
+  background: var(--crimson);
+  color: var(--cream);
+  padding: 0.72rem 1.15rem;
+  font-size: 0.88rem;
+  box-shadow: 0 10px 22px -16px rgba(94, 0, 20, 0.9);
+}
+.btn-crimson:hover {
+  background: var(--crimson-deep);
+  transform: translateY(-1px);
+}
+
+/* ---------- 관리자 업로드 모달 ---------- */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(29, 26, 27, 0.72);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.admin-modal[hidden] { display: none; }
+.admin-dialog {
+  position: relative;
+  width: min(430px, 100%);
+  background: var(--cream);
+  border: 1px solid rgba(217, 187, 128, 0.4);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.6);
+  padding: 2rem 1.7rem 1.8rem;
+}
+.admin-close {
+  position: absolute;
+  top: 0.65rem; right: 0.65rem;
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.admin-close:hover {
+  color: var(--crimson);
+  background: var(--paper);
+  border-color: var(--line);
+}
+.admin-kicker {
+  font-family: var(--accent);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+.admin-dialog h3 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.42rem;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  margin-bottom: 0.65rem;
+}
+.admin-desc {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+.admin-form { display: grid; gap: 0.65rem; }
+.admin-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  background: #fffcf5;
+  border: 1px solid rgba(94, 0, 20, 0.24);
+  border-radius: 2px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.admin-input:focus {
+  outline: none;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(134, 0, 30, 0.12);
+}
+.admin-input.is-invalid { border-color: var(--crimson-lift); }
+.admin-error {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--crimson-lift);
+  font-weight: 600;
+}
+.admin-error[hidden] { display: none; }
+.admin-submit {
+  width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+.admin-submit:disabled { opacity: 0.65; cursor: wait; }
+.admin-go {
+  width: 100%;
+  background: var(--gold);
+  color: #1a1206;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 10px 24px -14px rgba(180, 134, 58, 0.9);
+}
+.admin-go:hover { background: var(--gold-soft); transform: translateY(-1px); }
+.admin-note {
+  margin-top: 0.95rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
 /* ---------- visit ---------- */
 .visit {
   background:
@@ -1615,7 +1835,12 @@ body.is-locked { overflow: hidden; }
   .faq-list summary::before { font-size: 1.3rem; top: 1.36rem; }
   .faq-a { padding-left: 2.1rem; }
   .poster figcaption, .brand-band figcaption { font-size: 0.82rem; }
+  .materials-bar { padding: 1rem 1.1rem; }
+  .materials-foot { padding: 1.05rem 1.1rem; }
+  .materials-foot .btn { width: 100%; }
+  .materials-frame iframe { height: 440px; }
+  .admin-dialog { padding: 1.7rem 1.3rem 1.5rem; }
 }
 @media print {
-  .slogan-mark, .hero-emblem, .hero-seal, .lightbox { display: none !important; }
+  .slogan-mark, .hero-emblem, .hero-seal, .lightbox, .materials-frame, .admin-modal { display: none !important; }
 }

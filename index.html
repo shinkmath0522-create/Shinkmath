@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261214gothic4">
+<link rel="stylesheet" href="styles.css?v=20261219materials1">
 
 <script type="application/ld+json">
 {
@@ -281,6 +281,7 @@
       <a href="#curriculum">커리큘럼</a>
       <a href="#results">합격 실적</a>
       <a href="#faculty">원장진</a>
+      <a href="#materials">자료실</a>
       <a href="#faq">학부모 FAQ</a>
       <a href="#visit">오시는 길</a>
       <a class="nav-call" href="tel:0314090953">
@@ -679,11 +680,50 @@
     </div>
   </section>
 
+  <!-- MATERIALS -->
+  <section class="section materials" id="materials" aria-labelledby="materials-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow dark"><span class="rule" aria-hidden="true"></span><span class="sec-no" aria-hidden="true">05</span>자료실</p>
+        <h2 id="materials-title">자료실</h2>
+        <p class="sec-lead">수업 안내, 보충 자료, 시험 대비 자료를 이곳에서 바로 확인하고 내려받을 수 있습니다.</p>
+      </header>
+
+      <div class="materials-board">
+        <div class="materials-bar">
+          <div class="materials-bar-label">
+            <span class="materials-dot" aria-hidden="true"></span>
+            <strong>케이매쓰 자료실</strong>
+            <span>Google Drive · 보기 전용</span>
+          </div>
+          <button class="materials-admin-btn" id="adminOpen" type="button" aria-haspopup="dialog" aria-controls="adminModal">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>
+            관리자 업로드
+          </button>
+        </div>
+
+        <div class="materials-frame">
+          <iframe src="https://drive.google.com/embeddedfolderview?id=1kKOhIBlJlVWuMp0OehUgJmjfxIy_9rwx#list"
+                  title="케이매쓰 자료실 — Google Drive 폴더 목록"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="materials-foot">
+          <p>목록이 보이지 않으면 아래 버튼으로 드라이브에서 바로 확인하실 수 있습니다.</p>
+          <a class="btn btn-crimson" href="https://drive.google.com/drive/folders/1kKOhIBlJlVWuMp0OehUgJmjfxIy_9rwx" target="_blank" rel="noopener">
+            드라이브에서 전체 목록 열기 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap narrow">
       <header class="sec-head">
-        <p class="eyebrow dark"><span class="rule" aria-hidden="true"></span><span class="sec-no" aria-hidden="true">05</span>학부모 FAQ</p>
+        <p class="eyebrow dark"><span class="rule" aria-hidden="true"></span><span class="sec-no" aria-hidden="true">06</span>학부모 FAQ</p>
         <h2 id="faq-title">상담에서 가장 많이 받는 질문</h2>
         <p class="sec-lead">학부모님들이 실제로 물어보시는 것들을 모았습니다. 더 궁금한 점은 전화·문자로 편하게 문의해 주세요.</p>
       </header>
@@ -770,7 +810,7 @@
   <section class="section visit" id="visit" aria-labelledby="visit-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span class="sec-no" aria-hidden="true">06</span>오시는 길 · 상담 안내</p>
+        <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span class="sec-no" aria-hidden="true">07</span>오시는 길 · 상담 안내</p>
         <h2 id="visit-title">고잔동 중앙프라자 407·408호</h2>
         <p class="sec-lead">
           상담은 전화·문자로 미리 예약해 주세요. 학생과 함께 오시면 간단한 질문으로 개념 상태를 확인하고,
@@ -859,6 +899,35 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261214k" defer></script>
+<!-- 관리자 업로드 모달 (비밀번호는 SHA-256 해시로만 대조합니다) -->
+<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" hidden>
+  <div class="admin-dialog" role="document">
+    <button class="admin-close" id="adminClose" type="button" aria-label="닫기">×</button>
+
+    <div class="admin-step" id="adminLogin">
+      <p class="admin-kicker">ADMIN</p>
+      <h3 id="adminModalTitle">관리자 업로드</h3>
+      <p class="admin-desc">자료실에 파일을 올리려면 관리자 비밀번호를 입력해 주세요.</p>
+      <form class="admin-form" id="adminForm" autocomplete="off" novalidate>
+        <label class="sr-only" for="adminPassword">관리자 비밀번호</label>
+        <input class="admin-input" id="adminPassword" name="admin-password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="관리자 비밀번호" required>
+        <p class="admin-error" id="adminError" role="alert" hidden></p>
+        <button class="btn btn-crimson admin-submit" id="adminSubmit" type="submit">확인</button>
+      </form>
+    </div>
+
+    <div class="admin-step" id="adminGranted" hidden>
+      <p class="admin-kicker">VERIFIED</p>
+      <h3>인증되었습니다</h3>
+      <p class="admin-desc">아래 버튼을 눌러 케이매쓰 자료실 드라이브에 파일을 올려 주세요.</p>
+      <a class="btn admin-go" href="https://drive.google.com/drive/folders/1kKOhIBlJlVWuMp0OehUgJmjfxIy_9rwx" target="_blank" rel="noopener">
+        구글 드라이브 폴더 열어 업로드하기 <span aria-hidden="true">↗</span>
+      </a>
+      <p class="admin-note">파일 업로드와 수정은 케이매쓰 관리자 Google 계정으로 로그인한 경우에만 가능합니다.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=20261219materials1" defer></script>
 </body>
 </html>
